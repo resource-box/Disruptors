@@ -5,28 +5,34 @@
 
 	<groupId>com.resourcebox</groupId>
 	<artifactId>Disruptors</artifactId>
-	<version>1.0.1</version>
+	<version>1.1.0</version>
 
 	<properties>
 		<maven.compiler.source>17</maven.compiler.source>
 		<maven.compiler.target>17</maven.compiler.target>
+		<!-- 소스에 한글 주석이 있으므로 Windows 기본 인코딩(MS949)이 아닌 UTF-8로 컴파일한다 -->
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<!-- 컴파일 기준 Spring 버전. 실제 런타임 버전은 소비 애플리케이션(Spring Boot BOM)이 결정한다 (provided) -->
+		<spring.version>6.1.11</spring.version>
 	</properties>
 
 	<packaging>jar</packaging>
 
 	<dependencies>
-		<!-- Spring Core (Bean 기능 포함) -->
+		<!-- Spring Core (Bean 기능 포함). 소비 애플리케이션이 제공하므로 provided (전이 의존성으로 버전이 섞이는 것 방지) -->
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-beans</artifactId>
-			<version>5.3.34</version> <!-- or compatible version -->
+			<version>${spring.version}</version>
+			<scope>provided</scope>
 		</dependency>
 
-		<!-- Spring Context (ComponentScan, Configuration 등 포함) -->
+		<!-- Spring Context (Configuration, SmartLifecycle 등). provided -->
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-context</artifactId>
-			<version>5.3.34</version> <!-- or compatible version -->
+			<version>${spring.version}</version>
+			<scope>provided</scope>
 		</dependency>
 
 		<!-- Optional: Lombok for annotations -->
@@ -42,13 +48,6 @@
 			<groupId>com.lmax</groupId>
 			<artifactId>disruptor</artifactId>
 			<version>4.0.0</version>
-		</dependency>
-
-		<!-- Pool2 -->
-		<dependency>
-			<groupId>org.apache.commons</groupId>
-			<artifactId>commons-pool2</artifactId>
-			<version>2.11.1</version>
 		</dependency>
 	</dependencies>
 
