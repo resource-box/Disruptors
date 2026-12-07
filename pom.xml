@@ -88,13 +88,14 @@
 	<!-- Nexus 배포용 -->
 	<distributionManagement>
 		<repository>
-			<id>nexus</id>
-			<name>Nexus Releases</name>
+			<id>nexus-releases</id>
+			<name>Nexus Release Repository</name>
 			<url>http://archive:18081/repository/maven-releases/</url>
 		</repository>
+
 		<snapshotRepository>
-			<id>nexus</id>
-			<name>Nexus Snapshots</name>
+			<id>nexus-snapshots</id>
+			<name>Nexus Snapshot Repository</name>
 			<url>http://archive:18081/repository/maven-snapshots/</url>
 		</snapshotRepository>
 	</distributionManagement>
